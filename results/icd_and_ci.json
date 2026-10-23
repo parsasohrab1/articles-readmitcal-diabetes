@@ -1,0 +1,95 @@
+{
+ "auroc_base_gbm": 0.6470894019534648,
+ "auroc_with_icd_groups": 0.6518400362993326,
+ "ece_with_icd_groups": 0.006946742315619345,
+ "subgroup_calibration_gap_bootstrap_seed0": {
+  "race=AfricanAmerican": {
+   "n": 2489,
+   "gap_mean_ci95": [
+    0.0005,
+    -0.0103,
+    0.0125
+   ]
+  },
+  "race=Caucasian": {
+   "n": 10429,
+   "gap_mean_ci95": [
+    -0.0021,
+    -0.0072,
+    0.0032
+   ]
+  },
+  "race=Hispanic": {
+   "n": 310,
+   "gap_mean_ci95": [
+    -0.008,
+    -0.0331,
+    0.0192
+   ]
+  },
+  "race=Other": {
+   "n": 254,
+   "gap_mean_ci95": [
+    -0.0151,
+    -0.044,
+    0.0177
+   ]
+  },
+  "race=Unknown": {
+   "n": 421,
+   "gap_mean_ci95": [
+    -0.0172,
+    -0.0388,
+    0.0066
+   ]
+  },
+  "gender=Female": {
+   "n": 7497,
+   "gap_mean_ci95": [
+    -0.0057,
+    -0.0123,
+    0.0002
+   ]
+  },
+  "gender=Male": {
+   "n": 6500,
+   "gap_mean_ci95": [
+    0.0014,
+    -0.0047,
+    0.0079
+   ]
+  },
+  "age_group=40-59": {
+   "n": 3895,
+   "gap_mean_ci95": [
+    -0.0016,
+    -0.0096,
+    0.0063
+   ]
+  },
+  "age_group=60-74": {
+   "n": 3105,
+   "gap_mean_ci95": [
+    -0.0009,
+    -0.0107,
+    0.0106
+   ]
+  },
+  "age_group=75+": {
+   "n": 6087,
+   "gap_mean_ci95": [
+    -0.0042,
+    -0.0117,
+    0.0031
+   ]
+  },
+  "age_group=<40": {
+   "n": 911,
+   "gap_mean_ci95": [
+    0.0017,
+    -0.0126,
+    0.017
+   ]
+  }
+ }
+}

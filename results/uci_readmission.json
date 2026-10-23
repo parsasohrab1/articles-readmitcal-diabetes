@@ -1,0 +1,60 @@
+{
+ "dataset": "UCI Diabetes 130-US hospitals 1999-2008 (first encounter per patient)",
+ "n": 69990,
+ "readmit_30d_rate": 0.08979854264894985,
+ "summary": [
+  {
+   "model": "gbm",
+   "calibration": "isotonic",
+   "auroc": 0.6461,
+   "brier": 0.0776,
+   "ece": 0.0064
+  },
+  {
+   "model": "gbm",
+   "calibration": "none",
+   "auroc": 0.6471,
+   "brier": 0.0774,
+   "ece": 0.0066
+  },
+  {
+   "model": "gbm",
+   "calibration": "platt",
+   "auroc": 0.6471,
+   "brier": 0.0774,
+   "ece": 0.0069
+  },
+  {
+   "model": "logistic",
+   "calibration": "isotonic",
+   "auroc": 0.6439,
+   "brier": 0.0779,
+   "ece": 0.0074
+  },
+  {
+   "model": "logistic",
+   "calibration": "none",
+   "auroc": 0.6451,
+   "brier": 0.0778,
+   "ece": 0.0068
+  },
+  {
+   "model": "logistic",
+   "calibration": "platt",
+   "auroc": 0.6451,
+   "brier": 0.0778,
+   "ece": 0.0071
+  }
+ ],
+ "worst_subgroup_abs_calibration_in_the_large": {
+  "race/raw": 0.0269,
+  "race/pooled_isotonic": 0.0279,
+  "race/group_isotonic": 0.0243,
+  "gender/raw": 0.0051,
+  "gender/pooled_isotonic": 0.0065,
+  "gender/group_isotonic": 0.0062,
+  "age_group/raw": 0.0072,
+  "age_group/pooled_isotonic": 0.008,
+  "age_group/group_isotonic": 0.0131
+ }
+}
