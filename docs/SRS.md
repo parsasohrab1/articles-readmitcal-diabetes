@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 
 **Product:** ReadmitCal
-*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. A patent attorney must review before publication of method details.*
+*Reconstructed from the README, the requirements document, the TRL assessment and the tests of this repository. Not reviewed by the owner. Do not publish method details covered by filed claims.*
 
 Requirements as listed in the README; test evidence is by function name in `tests/test_readmitcal.py` (8 tests).
 
