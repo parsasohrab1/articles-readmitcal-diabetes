@@ -4,7 +4,7 @@ Reproducible benchmark that checks whether a readmission risk model gives **trus
 overall and within subgroups (insurance, age group), and compares post-hoc recalibration methods.
 
 **Maturity: TRL 4** (component validated in the laboratory, on a synthetic cohort with a known ground truth). See [docs/TRL.md](docs/TRL.md).
-Real-data validation (UCI "Diabetes 130-US hospitals") is the step to TRL 5; the loader is included and unit-tested on the schema.
+The [official UCI replay and fixed-split audit](docs/uci/README.md) are internal retrospective evidence, not external clinical validation. The generic CLI below uses a different, encounter-level protocol.
 
 ## What it does (SRS summary)
 | ID | Requirement | Where |

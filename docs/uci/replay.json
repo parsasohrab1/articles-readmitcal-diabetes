@@ -1,0 +1,153 @@
+{
+ "n_patients": 69990,
+ "positive_rate": 0.0898,
+ "seeds": 10,
+ "logreg": {
+  "auroc": {
+   "mean": 0.6458,
+   "ci95": 0.0055
+  },
+  "brier_raw": {
+   "mean": 0.0782,
+   "ci95": 0.0011
+  },
+  "ece_raw": {
+   "mean": 0.0052,
+   "ci95": 0.0009
+  },
+  "ece_platt": {
+   "mean": 0.0057,
+   "ci95": 0.0006
+  },
+  "brier_platt": {
+   "mean": 0.0782,
+   "ci95": 0.0011
+  },
+  "sub_ece_raw_platt": {
+   "mean": 0.0095,
+   "ci95": 0.0012
+  },
+  "sub_ece_global_platt": {
+   "mean": 0.0091,
+   "ci95": 0.0012
+  },
+  "sub_ece_subgroup_platt": {
+   "mean": 0.0094,
+   "ci95": 0.0016
+  },
+  "ece_isotonic": {
+   "mean": 0.0065,
+   "ci95": 0.0011
+  },
+  "brier_isotonic": {
+   "mean": 0.0783,
+   "ci95": 0.0011
+  },
+  "sub_ece_raw_isotonic": {
+   "mean": 0.0095,
+   "ci95": 0.0012
+  },
+  "sub_ece_global_isotonic": {
+   "mean": 0.0096,
+   "ci95": 0.0014
+  },
+  "sub_ece_subgroup_isotonic": {
+   "mean": 0.0101,
+   "ci95": 0.0015
+  },
+  "ece_temperature": {
+   "mean": 0.0063,
+   "ci95": 0.0013
+  },
+  "brier_temperature": {
+   "mean": 0.0782,
+   "ci95": 0.0011
+  },
+  "sub_ece_raw_temperature": {
+   "mean": 0.0095,
+   "ci95": 0.0012
+  },
+  "sub_ece_global_temperature": {
+   "mean": 0.0098,
+   "ci95": 0.0012
+  },
+  "sub_ece_subgroup_temperature": {
+   "mean": 0.0103,
+   "ci95": 0.002
+  }
+ },
+ "hgb": {
+  "auroc": {
+   "mean": 0.6503,
+   "ci95": 0.0046
+  },
+  "brier_raw": {
+   "mean": 0.0779,
+   "ci95": 0.0011
+  },
+  "ece_raw": {
+   "mean": 0.0068,
+   "ci95": 0.0014
+  },
+  "ece_platt": {
+   "mean": 0.0064,
+   "ci95": 0.0009
+  },
+  "brier_platt": {
+   "mean": 0.0779,
+   "ci95": 0.0011
+  },
+  "sub_ece_raw_platt": {
+   "mean": 0.0093,
+   "ci95": 0.0013
+  },
+  "sub_ece_global_platt": {
+   "mean": 0.0096,
+   "ci95": 0.0009
+  },
+  "sub_ece_subgroup_platt": {
+   "mean": 0.01,
+   "ci95": 0.0015
+  },
+  "ece_isotonic": {
+   "mean": 0.0067,
+   "ci95": 0.0008
+  },
+  "brier_isotonic": {
+   "mean": 0.078,
+   "ci95": 0.0011
+  },
+  "sub_ece_raw_isotonic": {
+   "mean": 0.0093,
+   "ci95": 0.0013
+  },
+  "sub_ece_global_isotonic": {
+   "mean": 0.0096,
+   "ci95": 0.0011
+  },
+  "sub_ece_subgroup_isotonic": {
+   "mean": 0.0102,
+   "ci95": 0.0017
+  },
+  "ece_temperature": {
+   "mean": 0.0067,
+   "ci95": 0.0009
+  },
+  "brier_temperature": {
+   "mean": 0.0779,
+   "ci95": 0.0011
+  },
+  "sub_ece_raw_temperature": {
+   "mean": 0.0093,
+   "ci95": 0.0013
+  },
+  "sub_ece_global_temperature": {
+   "mean": 0.0092,
+   "ci95": 0.0009
+  },
+  "sub_ece_subgroup_temperature": {
+   "mean": 0.0094,
+   "ci95": 0.0018
+  }
+ }
+}
