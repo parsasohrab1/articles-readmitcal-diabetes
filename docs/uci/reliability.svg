@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="330">
+<rect width="100%" height="100%" fill="white"/>
+<text x="15" y="23">Observed vs predicted, raw models · bins with ≥50 patients</text>
+<path d="M35 50v220h220z" stroke="#8592a3" fill="none"/>
+<circle cx="57.56" cy="247.07" r="4" fill="#075985"><title>5412 patients</title></circle>
+<circle cx="74.89" cy="231.40" r="4" fill="#075985"><title>6793 patients</title></circle>
+<circle cx="104.09" cy="201.32" r="4" fill="#075985"><title>1166 patients</title></circle>
+<circle cx="135.59" cy="166.00" r="4" fill="#075985"><title>330 patients</title></circle>
+<circle cx="164.57" cy="161.93" r="4" fill="#075985"><title>171 patients</title></circle>
+<circle cx="191.58" cy="147.06" r="4" fill="#075985"><title>68 patients</title></circle>
+<text x="13" y="56">.5</text>
+<text x="23" y="286">0</text>
+<text x="250" y="287">.5</text>
+<text x="110" y="310">logreg</text>
+<path d="M340 50v220h220z" stroke="#8592a3" fill="none"/>
+<circle cx="363.40" cy="247.76" r="4" fill="#075985"><title>5044 patients</title></circle>
+<circle cx="380.21" cy="231.76" r="4" fill="#075985"><title>7283 patients</title></circle>
+<circle cx="407.69" cy="199.90" r="4" fill="#075985"><title>1111 patients</title></circle>
+<circle cx="441.11" cy="165.53" r="4" fill="#075985"><title>358 patients</title></circle>
+<circle cx="468.09" cy="160.00" r="4" fill="#075985"><title>132 patients</title></circle>
+<text x="318" y="56">.5</text>
+<text x="328" y="286">0</text>
+<text x="555" y="287">.5</text>
+<text x="415" y="310">hgb</text>
+</svg>
