@@ -38,12 +38,46 @@ def design(d, train):
     return (x - x[train].mean(axis=0)) / (x[train].std(axis=0) + 1e-9)
 
 
-def comparison(y, raw, p, draws=1000):
-    """Paired patient bootstrap; each test row represents exactly one patient."""
-    delta = (p - y)**2 - (raw - y)**2
+def paired_mean(delta, draws=1000):
+    """Fixed-model patient bootstrap: one difference per unique test patient."""
+    n = len(delta)
     rng = np.random.default_rng(2027)
-    samples = [delta[rng.integers(len(y), size=len(y))].mean() for _ in range(draws)]
+    samples = [delta[rng.integers(n, size=n)].mean() for _ in range(draws)]
     return [float(delta.mean()), *np.quantile(samples, [.025, .975]).tolist()]
+
+
+def comparison(y, raw, p, draws=1000):
+    return paired_mean((p - y)**2 - (raw - y)**2, draws)
+
+
+def vs_prevalence(train_y, y, raw):
+    """Freeze the reference on training labels; score only on test patients."""
+    rate = float(np.mean(train_y))
+    baseline = np.full(len(y), rate)
+    score = C.brier(y, baseline)
+    if score == 0:
+        raise ValueError("Undefined Brier skill for perfect reference")
+    return dict(train_rate=rate, reference_brier=score,
+                skill=1 - C.brier(y, raw) / score,
+                delta_brier=comparison(y, baseline, raw))
+
+
+def age_diagnostics(age, y, raw):
+    """Exploratory signed gaps: positive means predictions are too low on average."""
+    result = {}
+    covered = 0
+    for lo, hi in [(0, 50), (50, 70), (70, 100)]:
+        mask = np.isin(age, [f"[{i}-{i+10})" for i in range(lo, hi, 10)])
+        covered += int(mask.sum())
+        obs, pred = y[mask], raw[mask]
+        if len(obs) < 100 or min(obs.sum(), len(obs) - obs.sum()) < 20:
+            continue
+        result[f"[{lo},{hi})"] = dict(n=len(obs), observed=float(obs.mean()),
+                                      predicted=float(pred.mean()),
+                                      gap=paired_mean(obs - pred))
+    if covered != len(y):
+        raise ValueError("Unexpected age label")
+    return result
 
 
 def evaluate(y, raw, p):
@@ -74,7 +108,8 @@ def audit(path):
         model.fit(x[train], y[train])
         pv = model.predict_proba(x[valid])[:, 1]
         pt = model.predict_proba(x[test])[:, 1]
-        out[key] = {}
+        out[key] = dict(raw_vs_prevalence=vs_prevalence(y[train], y[test], pt),
+                        raw_by_age=age_diagnostics(d.age.to_numpy()[test], y[test], pt))
         for name, method in C.METHODS.items():
             p = method().fit(pv, y[valid]).predict(pt)
             out[key][name] = evaluate(y[test], pt, p)

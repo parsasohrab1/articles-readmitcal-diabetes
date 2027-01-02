@@ -23,6 +23,37 @@ Delta Brier = adjusted minus unmodified; values are estimate and 2.5/97.5 percen
 
 15 equal-width bins; raw_bins = mean predicted, fraction observed, count. Both axes 0–0.5; only bins with at least 50 observations shown, all included in metrics.
 
+## Reference and age checks (same split, exploratory)
+
+A constant probability fitted on **training only** (3,749/41,994) yields test Brier
+0.079329 on 13,998 patients (1,216 events). Skill = 1 − model Brier / reference
+Brier. The absolute gains over this simple comparator are small; this comparison
+does not measure the effect of post-hoc calibration.
+
+| Raw model | Skill | Brier minus reference [95% interval] |
+|---|---:|---:|
+| Logistic | 2.52% | −0.001997 [−0.002732, −0.001229] |
+| Histogram boosting | 3.24% | −0.002568 [−0.003188, −0.001868] |
+
+Age diagnostics summarize **observed minus mean predicted** readmission in
+percentage points. Positive values indicate underprediction on average. These
+are mean errors, not calibration curves or a test of differences between groups.
+
+| Age (years) | Patients | Observed | Logistic gap [95% interval] | Boosting gap [95% interval] |
+|---|---:|---:|---:|---:|
+| 0–49 | 2,297 | 8.05% | +1.295 [+0.234, +2.416] | +0.608 [−0.465, +1.728] |
+| 50–69 | 5,614 | 7.70% | −0.450 [−1.131, +0.223] | −0.435 [−1.120, +0.242] |
+| 70–99 | 6,087 | 9.84% | −0.730 [−1.471, +0.008] | −0.441 [−1.185, +0.295] |
+
+Each interval uses 1,000 paired test-patient bootstrap resamples (within band for
+age checks; seed 2027), percentile limits, fixed predictors including the constant,
+and no multiplicity correction. Neither training variation nor site clustering is
+captured. Bands with fewer than 100 patients or fewer than 20 events or non-events
+are omitted; none here. Age is also a predictor. The under-50 logistic gap deserves
+independent replication, not retuning on this test set or a clinical decision.
+Two CLI runs with the versions below reproduced identical JSON and SVG and left all
+previous metrics unchanged.
+
 ## Re-run
 
 Python 3.12.16; NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, scikit-learn 1.8.0. Install this repo with those versions. Keep the CSV outside Git. For optional historical replay, download the referenced script separately (SHA-256 b0d140f0caef7aff14675128830f8ab154428afd89dfcc13402e479425f8d6f9).
